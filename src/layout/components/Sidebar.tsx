@@ -1,5 +1,5 @@
 import {
-  BadgeDollarSign, Boxes, Building2, ChartNoAxesCombined, ChevronDown, ClipboardList,
+  BadgeDollarSign, BookOpenCheck, Boxes, Building2, ChartNoAxesCombined, ChevronDown, ClipboardList,
   CreditCard, FileText, LayoutDashboard, Package, Receipt, Settings2, ShoppingCart,
   Truck, Users, Wallet, X,
 } from "lucide-react";
@@ -38,6 +38,7 @@ const menuGroups = [
       { label: "Inventory", icon: Boxes },
       { label: "User Management", icon: Users },
       { label: "Company", icon: Building2 },
+      { label: "Ledger Group Master", icon: BookOpenCheck },
       { label: "Settings", icon: Settings2 },
     ],
   },

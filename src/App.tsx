@@ -4,6 +4,10 @@ import Sidebar from "./layout/components/Sidebar";
 import Topbar from "./layout/components/Topbar";
 import DashboardPage from "./features/dashboard/pages/DashboardPage";
 import SalesPage from "./features/sales/pages/SalesPage";
+import LedgerGroupMasterPage from "./features/masters/pages/LedgerGroupMasterPage";
+import AccountLedgerPage from "./features/masters/pages/AccountLedgerPage";
+import PartyMasterPage from "./features/masters/pages/PartyMasterPage";
+import InventoryMasterPage, { inventorySections } from "./features/masters/pages/InventoryMasterPage";
 
 export default function App() {
   const collapsed = !useAppSelector((state) => state.ui.sidebarOpen);
@@ -13,8 +17,8 @@ export default function App() {
     <div className="min-h-screen bg-[#f3f6fa]">
       <Sidebar collapsed={collapsed} activePage={activePage} onNavigate={setActivePage} />
       <div className={`min-h-screen transition-[margin] duration-200 ${collapsed ? "lg:ml-[78px]" : "lg:ml-[258px]"}`}>
-        <Topbar activePage={activePage} />
-        {activePage === "Dashboard" ? <DashboardPage /> : activePage === "Sale" ? <SalesPage /> : (
+        <Topbar activePage={activePage} onNavigate={setActivePage} />
+        {activePage === "Dashboard" ? <DashboardPage /> : activePage === "Sale" ? <SalesPage /> : activePage === "Ledger Group Master" ? <LedgerGroupMasterPage /> : activePage === "Account Ledger" ? <AccountLedgerPage /> : activePage === "Supplier" ? <PartyMasterPage key="Supplier" kind="Supplier" /> : activePage === "Customer" ? <PartyMasterPage key="Customer" kind="Customer" /> : inventorySections.includes(activePage) ? <InventoryMasterPage key={activePage} section={activePage} /> : (
           <main className="p-4 sm:p-6 xl:p-7">
             <div className="rounded-2xl border border-slate-200 bg-white p-8 shadow-sm">
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-teal-700">Workspace</p>
