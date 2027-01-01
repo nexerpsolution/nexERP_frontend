@@ -5,14 +5,22 @@ import { setMobileMenuOpen, toggleSidebar } from "../../app/store";
 import { inventorySections } from "../../features/masters/pages/InventoryMasterPage";
 
 const accountingSections = ["Ledger Group Master", "Account Ledger", "Supplier", "Customer"];
-const otherMasterSections = ["Branch / Godown", "Payroll Master", "Currency Master"];
+const masterSections = {
+  "Accounting Master": accountingSections,
+  "Inventory Master": inventorySections,
+  "Branch / Godown": ["Godown Group", "Godown / StockPoint", "Branch"],
+  "Payroll Master": ["Salesman Group", "Sales Executive"],
+  "Currency Master": ["Cost Center Groups", "Cost Centers", "Currency", "Currency Conversion"],
+};
+type MasterGroup = keyof typeof masterSections;
 
 interface TopbarProps { activePage: string; onNavigate: (page: string) => void; }
 export default function Topbar({ activePage, onNavigate }: TopbarProps) {
   const dispatch = useAppDispatch();
   const [masterOpen, setMasterOpen] = useState(false);
-  const [masterGroup, setMasterGroup] = useState<"Accounting Master" | "Inventory Master">("Inventory Master");
-  const masterActive = accountingSections.includes(activePage) || inventorySections.includes(activePage) || otherMasterSections.includes(activePage);
+  const [masterGroup, setMasterGroup] = useState<MasterGroup>("Inventory Master");
+  const masterActive = (Object.keys(masterSections) as MasterGroup[]).some((group) => masterSections[group].some((page) => page === activePage));
+  const activeMasterGroup = (Object.keys(masterSections) as MasterGroup[]).find((group) => masterSections[group].some((page) => page === activePage));
   const navigate = (page: string) => {
     onNavigate(page);
     setMasterOpen(false);
@@ -42,7 +50,7 @@ export default function Topbar({ activePage, onNavigate }: TopbarProps) {
           <button
             onClick={() => {
               if (!masterOpen) {
-                setMasterGroup(accountingSections.includes(activePage) ? "Accounting Master" : "Inventory Master");
+                setMasterGroup(activeMasterGroup ?? "Inventory Master");
               }
               setMasterOpen((open) => !open);
             }}
@@ -58,10 +66,8 @@ export default function Topbar({ activePage, onNavigate }: TopbarProps) {
             <div className="absolute left-0 top-full z-30 mt-3 grid w-[min(500px,calc(100vw-2rem))] grid-cols-[1fr_1.1fr] gap-3 rounded-2xl border border-slate-200 bg-white p-3 shadow-[0_18px_50px_-20px_rgba(15,23,42,0.35)]">
               <section className="rounded-xl bg-slate-50/80 p-2" aria-label="Master categories">
                 <p className="px-2 pb-2 pt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">Master data</p>
-                {(["Accounting Master", "Inventory Master"] as const).map((group) => {
-                  const groupActive = group === "Accounting Master"
-                    ? accountingSections.includes(activePage)
-                    : inventorySections.includes(activePage);
+                {(Object.keys(masterSections) as MasterGroup[]).map((group) => {
+                  const groupActive = masterSections[group].some((page) => page === activePage);
                   return (
                     <button
                       key={group}
@@ -73,14 +79,10 @@ export default function Topbar({ activePage, onNavigate }: TopbarProps) {
                     </button>
                   );
                 })}
-                <div className="my-2 border-t border-slate-200/80" />
-                {otherMasterSections.map((item) => (
-                  <button key={item} onClick={() => navigate(item)} className={`block w-full rounded-lg px-3 py-2.5 text-left text-xs transition ${activePage === item ? "bg-teal-50 font-semibold text-teal-800" : "text-slate-600 hover:bg-white hover:text-slate-900"}`}>{item}</button>
-                ))}
               </section>
               <section className="rounded-xl bg-slate-50/80 p-2" aria-label={`${masterGroup} pages`}>
                 <p className="px-2 pb-2 pt-1 text-[10px] font-bold uppercase tracking-[0.14em] text-slate-400">{masterGroup}</p>
-                {(masterGroup === "Accounting Master" ? accountingSections : inventorySections).map((item) => (
+                {masterSections[masterGroup].map((item) => (
                   <button key={item} onClick={() => navigate(item)} className={`block w-full rounded-lg px-3 py-2.5 text-left text-xs transition ${activePage === item ? "bg-teal-50 font-semibold text-teal-800" : "text-slate-600 hover:bg-white hover:text-slate-900"}`}>{item}</button>
                 ))}
               </section>

@@ -60,7 +60,7 @@ export default function Sidebar({ collapsed, activePage, onNavigate }: SidebarPr
       <aside className={`fixed inset-y-0 left-0 z-40 flex w-[258px] flex-col bg-[#142b4a] text-slate-200 transition-all duration-200 lg:translate-x-0 ${collapsed ? "lg:w-[78px]" : ""} ${mobileOpen ? "translate-x-0" : "-translate-x-full lg:translate-x-0"}`}>
         <div className="flex h-[72px] items-center gap-3 border-b border-white/10 px-5">
           <div className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-teal-400 font-black text-[#142b4a]">NEX</div>
-          {!collapsed && <div className="min-w-0 flex-1"><p className="truncate text-sm font-bold text-white">Prince Catering</p><p className="text-xs text-slate-400">Business Suite</p></div>}
+          {!collapsed && <div className="min-w-0 flex-1"><p className="truncate text-sm font-bold text-white">NEX-ERP</p><p className="text-xs text-slate-400">Solutions</p></div>}
           <button className="ml-auto lg:hidden" aria-label="Close sidebar" onClick={() => dispatch(setMobileMenuOpen(false))}><X size={18} /></button>
         </div>
         <div className="flex-1 overflow-y-auto px-3 py-4">
